@@ -1,0 +1,8 @@
+import{toast}from"./storage.js";import{getLocalEngine}from"./local-engine.js";import{listHordeModels,getHordeKey,setHordeKey,getHordeModel,setHordeModel}from"./horde-engine.js";const $=s=>document.querySelector(s);export function initSettings(){
+ const select=$("#hordeModel"),key=$("#hordeKey");
+ key.value=getHordeKey();
+ listHordeModels().then(models=>{select.innerHTML="";if(!models.length){select.add(new Option("Nenhum modelo online",""));return}const saved=getHordeModel();models.forEach(m=>select.add(new Option(m.id+" · "+(m.x_horde?.workers??"?")+" worker(s)",m.id)));if(models.some(m=>m.id===saved))select.value=saved;else{select.value=models[0].id;setHordeModel(models[0].id)}}).catch(e=>{select.innerHTML="";select.add(new Option("Não foi possível carregar — tente atualizar", ""));toast(e.message)});
+ $("#saveHorde").addEventListener("click",()=>{setHordeKey(key.value);if(select.value)setHordeModel(select.value);toast("Configuração do AI Horde salva neste navegador.")});
+ $("#testLocal").addEventListener("click",async()=>{const wrap=$("#localProgress"),bar=$("#progressBar"),label=$("#progressText");wrap.classList.remove("hidden");try{await getLocalEngine(p=>{bar.style.width=Math.round((p.progress||0)*100)+"%";label.textContent=p.text||"Baixando modelo…"});bar.style.width="100%";label.textContent="Modelo local preparado.";toast("IA local pronta.")}catch(e){label.textContent=e.message;toast("Não foi possível iniciar o modelo local.")}});
+ $("#deleteAll").addEventListener("click",()=>{if(confirm("Isso apagará todas as conversas armazenadas neste navegador. Continuar?")){localStorage.removeItem("crispeia_chats");location.reload()}});
+}
