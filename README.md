@@ -25,3 +25,10 @@ No modo local, as mensagens são processadas no navegador, mas o modelo precisa 
 - AI Horde depende de workers voluntários, fila e limites do serviço.
 - Histórico, memória e chave pessoal ficam neste navegador e podem ser apagados ao limpar os dados.
 - O modelo local 1B tem capacidade inferior a modelos grandes em nuvem.
+
+
+## Nexo Gestão (módulo local)
+
+Acesse o módulo em [`/nexo/`](./nexo/). Ele oferece cadastro de clientes, orçamentos, ordens de serviço, lançamentos financeiros, relatórios e backup local. O módulo não chama APIs externas e mantém os dados no IndexedDB do navegador. Não há sincronização entre dispositivos.
+
+**Importante:** o Nexo é um protótipo local-first para desenvolvimento e avaliação. O GitHub Pages não pode ser usado como hospedagem gratuita de um SaaS comercial ou e-commerce. Consulte [os limites oficiais do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) antes de qualquer uso comercial.
