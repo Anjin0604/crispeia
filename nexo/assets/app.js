@@ -37,5 +37,5 @@ $("#closeModal").onclick=$("#cancelModal").onclick=closeForm;$("#modal").addEven
 $("#recordForm").onsubmit=async e=>{e.preventDefault();const form=new FormData(e.target),type=editing?.type||(activePage==="clients"?"client":activePage==="quotes"?"quote":activePage==="services"?"service":activePage==="finance"?"money":"client"),item={type,created:editing?.created||new Date().toISOString()};for(const [k,v] of form)item[k]=v;if(editing)item.id=editing.id;await save(item);closeForm();toast("Registro salvo neste dispositivo.");render()};
 $("#content").addEventListener("click",e=>{if(e.target.id==="addPage")$("#quickAdd").click()});
 $("#content").addEventListener("input",e=>{if(e.target.id==="searchRows"){const term=e.target.value.toLowerCase();$("#listingTable").querySelectorAll("tbody tr").forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(term))}});
-openDB().then(async()=>{if(!await getAutomaticBackup())await createAutomaticBackup();render()}).catch(()=>{$("#content").innerHTML='<div class="panel">Seu navegador não permitiu abrir o armazenamento local. Verifique se o IndexedDB está habilitado.</div>'});
+openDB().then(async()=>{await createAutomaticBackup();render()}).catch(()=>{$("#content").innerHTML='<div class="panel">Seu navegador não permitiu abrir o armazenamento local. Verifique se o IndexedDB está habilitado.</div>'});
 })();
