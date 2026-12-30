@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="Nexo Gestão — gestão local de clientes, orçamentos, serviços e caixa.">
+<title>Nexo Gestão · Crispeia</title><link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<a class="brand" href="../index.html"><span class="brand-mark">N</span><span><b>Nexo Gestão</b><small>POR CRISPEIA</small></span></a>
+<div class="workspace"><span class="dot"></span> MODO LOCAL · SEM SERVIDOR</div>
+<nav id="nav">
+<button class="nav active" data-page="overview">▦ <span>Visão geral</span></button>
+<button class="nav" data-page="clients">♙ <span>Clientes</span></button>
+<button class="nav" data-page="quotes">▤ <span>Orçamentos</span></button>
+<button class="nav" data-page="services">⚒ <span>Ordens de serviço</span></button>
+<button class="nav" data-page="finance">◈ <span>Financeiro</span></button>
+<button class="nav" data-page="reports">▥ <span>Relatórios</span></button>
+<button class="nav" data-page="backup">⇧ <span>Backup e dados</span></button>
+</nav>
+<div class="side-bottom"><span>Seus dados ficam neste navegador.</span><a href="../index.html">← Voltar à Crispeia</a></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><small>CRISPEIA / NEXO GESTÃO</small><h1 id="pageTitle">Visão geral</h1></div><button class="primary" id="quickAdd">＋ Novo registro</button></header>
+<section id="content" class="content" aria-live="polite"></section>
+<footer>Versão inicial · armazenamento local · nenhum dado é enviado a servidores.</footer>
+</main>
+</div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Novo registro</h2><button id="closeModal" class="icon-btn" aria-label="Fechar">×</button></div><form id="recordForm"><div id="formFields"></div><div class="form-actions"><button type="button" class="secondary" id="cancelModal">Cancelar</button><button class="primary" type="submit">Salvar registro</button></div></form></div></div>
+<div id="toast" class="toast"></div>
+<script src="./assets/app.js"></script>
+</body></html>
